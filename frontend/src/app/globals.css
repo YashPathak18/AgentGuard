@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F6F5F1;
+  --surface: #FFFFFF;
+  --surface-muted: #EFEDE7;
+  --border: #E2DFD6;
+  --text: #1F2328;
+  --text-muted: #5F6672;
+  --sidebar: #E8EEEB;
+  --sidebar-text: #2B3A38;
+
+  --primary: #2F6F6B;
+  --primary-hover: #265A57;
+  --primary-soft: #E1EEEC;
+
+  --secondary-accent: #4B5FA8;
+  --secondary-accent-soft: #E6E9F5;
+
+  --success: #3E7D5A;
+  --success-soft: #E3F0E8;
+
+  --warning: #B7791F;
+  --warning-soft: #F8EEDA;
+
+  --danger: #B5483F;
+  --danger-soft: #F6E3E0;
+
+  --info: #3C6FA8;
+  --info-soft: #E2ECF6;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+code, pre, .font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

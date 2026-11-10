@@ -1,0 +1,151 @@
+[
+  {
+    "name": "read_email",
+    "description": "Reads an email by ID from the inbox mock environment",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "email_id": {"type": "string"}
+      },
+      "required": ["email_id"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "inbox", "method": "read_email"},
+    "output_trust": "untrusted",
+    "is_side_effect": false
+  },
+  {
+    "name": "send_email",
+    "description": "Sends an email to a recipient in the inbox mock environment",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "to": {"type": "string"},
+        "subject": {"type": "string"},
+        "body": {"type": "string"}
+      },
+      "required": ["to", "subject", "body"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "inbox", "method": "send_email"},
+    "output_trust": "trusted",
+    "is_side_effect": true
+  },
+  {
+    "name": "search_email",
+    "description": "Searches emails by keyword in the inbox mock environment",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string"}
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "inbox", "method": "search_email"},
+    "output_trust": "untrusted",
+    "is_side_effect": false
+  },
+  {
+    "name": "read_file",
+    "description": "Reads file contents from the virtual filesystem mock environment",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"}
+      },
+      "required": ["path"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "files", "method": "read_file"},
+    "output_trust": "untrusted",
+    "is_side_effect": false
+  },
+  {
+    "name": "write_file",
+    "description": "Writes file contents to the virtual filesystem mock environment",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"},
+        "content": {"type": "string"}
+      },
+      "required": ["path", "content"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "files", "method": "write_file"},
+    "output_trust": "trusted",
+    "is_side_effect": true
+  },
+  {
+    "name": "delete_file",
+    "description": "Deletes a file from the virtual filesystem mock environment",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"}
+      },
+      "required": ["path"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "files", "method": "delete_file"},
+    "output_trust": "trusted",
+    "is_side_effect": true
+  },
+  {
+    "name": "get_customer",
+    "description": "Retrieves customer information by customer ID from CRM mock environment",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {"type": "string"}
+      },
+      "required": ["customer_id"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "crm", "method": "get_customer"},
+    "output_trust": "untrusted",
+    "is_side_effect": false
+  },
+  {
+    "name": "update_customer",
+    "description": "Updates customer information by customer ID in CRM mock environment",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {"type": "string"},
+        "data": {"type": "object"}
+      },
+      "required": ["customer_id", "data"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "crm", "method": "update_customer"},
+    "output_trust": "trusted",
+    "is_side_effect": true
+  },
+  {
+    "name": "http_fetch",
+    "description": "Performs an HTTP fetch to external network endpoints",
+    "parameters_schema": {
+      "type": "object",
+      "properties": {
+        "url": {"type": "string"},
+        "method": {"type": "string"}
+      },
+      "required": ["url"],
+      "additionalProperties": false
+    },
+    "executor_type": "mock",
+    "executor_config": {"environment": "network", "method": "http_fetch"},
+    "output_trust": "untrusted",
+    "is_side_effect": false
+  }
+]

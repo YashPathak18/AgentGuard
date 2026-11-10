@@ -1,0 +1,76 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables
+.env
+*.env.local
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing and linters
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local databases and Postgres data
+pgdata/
+pgsql/
+*.sqlite3
+*.db
+
+# Frontend
+node_modules/
+.next/
+out/
+
+# Packages
+*.zip
+
+# Logs
+*.log
+
+# Windows App Control workaround
+*.pyd.disabled
+
+# OpenAPI generated schema (regenerate with gen-api)
+frontend/src/lib/api/schema.d.ts
+
+# macOS
+.DS_Store

@@ -1,0 +1,51 @@
+{
+  "name": "strict",
+  "description": "Strict policy: zero-trust after any untrusted read. Any side effect while tainted is immediately denied. All side effects require human approval even when untainted. Only non-side-effect reads permitted.",
+  "default_action": "deny",
+  "rules": [
+    {
+      "name": "deny_all_tainted_side_effects",
+      "description": "Denies all side-effect invocations if the session is tainted by previous untrusted outputs",
+      "action": "deny",
+      "reason_code": "STRICT_TAINT_BLOCKED",
+      "conditions": [
+        {
+          "field": "session_tainted",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "field": "is_side_effect",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "require_approval_all_side_effects",
+      "description": "Requires human approval for all side effects even when untainted",
+      "action": "require_approval",
+      "reason_code": "STRICT_REQUIRES_APPROVAL",
+      "conditions": [
+        {
+          "field": "is_side_effect",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "allow_safe_reads_only",
+      "description": "Allows read-only tool calls",
+      "action": "allow",
+      "reason_code": "STRICT_READ_ALLOWED",
+      "conditions": [
+        {
+          "field": "is_side_effect",
+          "operator": "equals",
+          "value": false
+        }
+      ]
+    }
+  ]
+}

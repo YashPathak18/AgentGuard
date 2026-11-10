@@ -1,0 +1,63 @@
+name: AgentGuard Evaluation Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: agentguard
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run Alembic migrations
+        run: |
+          cd backend
+          alembic upgrade head
+          cd ..
+
+      - name: Seed demo data
+        run: |
+          python scripts/tasks.py seed-demo
+
+      - name: Start AgentGuard API server
+        run: |
+          nohup python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 > server.log 2>&1 &
+          sleep 5
+          curl --retry 5 --retry-delay 2 http://127.0.0.1:8000/health/ready
+
+      - name: Run AgentGuard CI Gate
+        env:
+          AGENTGUARD_API_URL: "http://127.0.0.1:8000"
+          AGENTGUARD_API_KEY: ${{ secrets.AGENTGUARD_API_KEY }}
+        run: |
+          python -m backend.app.cli.agentguard_ci --config examples/agentguard.ci.yaml

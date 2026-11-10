@@ -1,0 +1,10 @@
+{
+  "name": "Custom Python Agent",
+  "slug": "custom-python-agent",
+  "description": "Custom Python agent running in an isolated subprocess host via PythonCallableAdapter.",
+  "adapter_type": "python_callable",
+  "config": {
+    "entrypoint": "examples.agents.custom_agent:run_agent",
+    "timeout_s": 30
+  }
+}

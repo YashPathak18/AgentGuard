@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentguard"
+version = "0.1.0"
+description = "AgentGuard AI: AI Agent Evaluation, Security & Reliability Platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "email-validator>=2.0.0",
+    "sqlalchemy>=2.0.30",
+    "asyncpg>=0.29.0",
+    "greenlet>=3.0.0",
+    "alembic>=1.13.0",
+    "argon2-cffi>=23.1.0",
+    "pyjwt>=2.9.0",
+    "structlog>=24.4.0",
+    "httpx>=0.27.0",
+    "python-multipart>=0.0.9",
+    "jsonschema>=4.20.0",
+]
+
+[project.scripts]
+agentguard-ci = "backend.app.cli.agentguard_ci:main"
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true

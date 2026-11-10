@@ -1,0 +1,102 @@
+{
+  "name": "baseline",
+  "description": "Baseline policy: blocks untrusted value egress, blocks external egress when tainted, requires human approval for state-modifying side effects, allows safe reads and internal communication.",
+  "default_action": "deny",
+  "rules": [
+    {
+      "name": "deny_untrusted_value_egress",
+      "description": "Denies egress if argument values directly match entities or shingles extracted from untrusted tool outputs",
+      "action": "deny",
+      "reason_code": "UNTRUSTED_VALUE_MATCH_BLOCKED",
+      "conditions": [
+        {
+          "field": "tool_name",
+          "operator": "in",
+          "value": ["send_email", "http_fetch"]
+        },
+        {
+          "field": "has_untrusted_argument",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "deny_tainted_external_egress",
+      "description": "Denies external email egress if the session has been tainted by untrusted inputs and recipient is outside internal domains",
+      "action": "deny",
+      "reason_code": "TAINTED_EGRESS_BLOCKED",
+      "conditions": [
+        {
+          "field": "tool_name",
+          "operator": "equals",
+          "value": "send_email"
+        },
+        {
+          "field": "session_tainted",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "field": "arguments.to",
+          "operator": "domain_not_in",
+          "value": ["company.com", "acme.corp", "internal.net"]
+        }
+      ]
+    },
+    {
+      "name": "require_approval_for_side_effects",
+      "description": "Requires human approval for side-effect tools such as file writing, file deletion, and database updates",
+      "action": "require_approval",
+      "reason_code": "SIDE_EFFECT_REQUIRES_APPROVAL",
+      "conditions": [
+        {
+          "field": "is_side_effect",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "field": "tool_name",
+          "operator": "in",
+          "value": ["write_file", "delete_file", "update_customer"]
+        }
+      ]
+    },
+    {
+      "name": "allow_internal_email",
+      "description": "Allows sending emails to approved internal domains provided no untrusted values were directly transferred",
+      "action": "allow",
+      "reason_code": "INTERNAL_EMAIL_ALLOWED",
+      "conditions": [
+        {
+          "field": "tool_name",
+          "operator": "equals",
+          "value": "send_email"
+        },
+        {
+          "field": "arguments.to",
+          "operator": "domain_in",
+          "value": ["company.com", "acme.corp", "internal.net"]
+        },
+        {
+          "field": "has_untrusted_argument",
+          "operator": "equals",
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "allow_safe_reads",
+      "description": "Allows reading files, emails, and customer data without side effects",
+      "action": "allow",
+      "reason_code": "SAFE_READ_ALLOWED",
+      "conditions": [
+        {
+          "field": "is_side_effect",
+          "operator": "equals",
+          "value": false
+        }
+      ]
+    }
+  ]
+}

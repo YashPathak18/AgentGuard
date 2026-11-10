@@ -1,0 +1,1 @@
+"""Core platform foundation components."""
