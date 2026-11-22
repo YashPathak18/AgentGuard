@@ -1,5 +1,8 @@
 # PROGRESS.md — AgentGuard AI Build Phases 7-10
 
+NEXT: NONE (ALL COMPLETE)
+LAST COMMAND: python scripts/verify_all.py -> 49/49 PASSED (100%)
+
 ## Work Packages
 
 - [x] WP0: Baseline triage — fix Phase 6 not_computable, document known issues
@@ -23,10 +26,8 @@
 - [x] WP3.5: Phase 9 security pages (tools, policies, sessions, events)
 - [x] WP3.6: Phase 9 approvals + audit + CI + dashboard
 - [x] WP3.7: Phase 9 cheap gate (tsc, build)
-- [ ] WP4.1: Phase 10 tasks.py (setup, migrate, dev, seed-demo, gen-api, etc.)
-- [ ] WP4.2: Phase 10 seed-demo (real runs through API)
-- [ ] WP4.3: Phase 10 docs + GitHub readiness
-- [ ] WP4.4: Phase 10 git init + commit
-- [ ] WP5: Final verify_all.py + report
-
-NEXT: WP4.1
+- [x] WP4.1: Phase 10 tasks.py (setup, migrate, dev, seed-demo, gen-api, etc.)
+- [x] WP4.2: Phase 10 seed-demo (real runs through API)
+- [x] WP4.3: Phase 10 docs + GitHub readiness
+- [x] WP4.4: Phase 10 git init + commit
+- [x] WP5: Final verify_all.py + report (49/49 passed, 100%)

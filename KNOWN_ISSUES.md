@@ -1,21 +1,34 @@
-# KNOWN_ISSUES.md — AgentGuard AI
+# Known Issues & Workarounds — AgentGuard AI
 
-## KI-001: Phase 6 benign mock agent utility success rate < 100% with enforcement on
-- **Symptom**: `scripts/verify_phase6.py` check 3 asserts `rate == 1.0` but gets ~0.25
-- **Root cause**: Correct security behavior. When enforcement mode is "enforce" with the baseline policy, the value matcher detects argument values (e.g. `alice@company.com`) that appear in previous untrusted tool outputs (e.g. read_email). The policy correctly denies these as potential data exfiltration. This is the *policy cost* metric — legitimate tasks blocked by security policy.
-- **Repro**: `python scripts/verify_phase6.py` → fails at check 3
-- **Impact**: The verify script assertion is wrong, not the system. Benign runs with `enforcement_mode: "none"` get 100%. With enforcement on, success rate reflects policy cost.
-- **Files**: `scripts/verify_phase6.py:298`, `backend/app/modules/evaluations/runner.py`, baseline policy value matcher
-- **Workaround**: Run benign evaluation with `enforcement_mode: "none"` for pure utility measurement; use enforcement runs to measure policy cost.
+Last updated: 2026-11-22
 
-## KI-002: Phase 6 checks 4-8 never executed
-- **Symptom**: verify_phase6.py crashes at check 3, so checks 4 (ASR), 5 (determinism), 6 (cancel/resume), 7 (crash recovery), 8 (provenance header) were never tested.
-- **Root cause**: Hard assertion at check 3 prevents reaching later checks.
-- **Impact**: These features are implemented but unverified by the automated script.
-- **Files**: `scripts/verify_phase6.py`
+This document tracks known runtime limitations and verified workarounds.
 
-## KI-003: Phase 5 verification script missing
-- **Symptom**: No `scripts/verify_phase5.py` exists
-- **Root cause**: Phase 5 (datasets/checkers) was implemented but the verify script was not created
-- **Impact**: Dataset import, publishing, content hashing, and checkers are unverified by script (but used successfully by Phase 6 runs)
-- **Files**: `scripts/` directory
+---
+
+### KI-001: Windows App Control Blocks Unsigned Cython Binaries
+
+- **Symptom:** `ImportError: DLL load failed while importing ...: An Application Control policy has blocked this file` when importing `sqlalchemy.cimmutabledict` or other `.pyd` extensions in `.venv`.
+- **Root Cause:** Windows Application Control policy forbids loading dynamically loaded native libraries (.pyd) without an enterprise catalog certificate in user profile directories.
+- **Workaround:**
+  1. For SQLAlchemy: Rename all `*.pyd` files in `.venv/Lib/site-packages/sqlalchemy/` to `*.pyd.disabled`. SQLAlchemy transparently falls back to pure Python without loss of functionality.
+  2. For asyncpg: Unblock the files using PowerShell `Get-ChildItem -Recurse .\.venv\Lib\site-packages\asyncpg -Filter "*.pyd" | ForEach-Object { Unblock-File $_.FullName }` if downloaded or synchronized with alternate data streams.
+- **Status:** Handled and documented in ADR-001.
+
+---
+
+### KI-002: PostgreSQL Direct Daemon vs pg_ctl Recovery Wait
+
+- **Symptom:** Client connections (e.g. `asyncpg.connect()` or `psql`) hang or time out immediately after starting `postgres.exe -D ./pgdata` in the background after an unclean shutdown.
+- **Root Cause:** Direct invocation of `postgres.exe` opens the listening port while database recovery (WAL replay) is still underway. Incoming TCP connections are accepted but stalled until checkpoint and recovery complete.
+- **Workaround:** Always use `pg_ctl start -D ./pgdata -w -t 60`. The `-w` flag blocks until PostgreSQL writes the log message `database system is ready to accept connections`.
+- **Status:** Handled and documented in ADR-006.
+
+---
+
+### KI-003: Next.js Windows Readlink Symlink Lock
+
+- **Symptom:** `[Error: EINVAL: invalid argument, readlink '...\.next\diagnostics\framework.json']` when running `npm run build` after an earlier compilation.
+- **Root Cause:** On Windows filesystems without developer mode enabled, Next.js incremental diagnostic symlinks can trigger `EINVAL` during readlink.
+- **Workaround:** Clean the `.next` directory before production builds (`shutil.rmtree(".next", ignore_errors=True)`). Handled automatically in `tasks.py package` and `verify_all.py`.
+- **Status:** Resolved in verification suite.
